@@ -1,0 +1,191 @@
+/* Next Play's own look, matching the app (next-play repo: apps/mobile/src/theme). */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('fonts/BebasNeue_400Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_400Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter_600SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --background: #000000;
+  --card: #16181c;
+  --divider: #2a2d33;
+  --text: #ffffff;
+  --text-soft: #c9ced6;
+  --text-muted: #a3a9b3;
+  --action: #e2b97f;
+  --action-pressed: #f0d3a8;
+  --on-action: #000000;
+  --done: #3dd68c;
+  --record: #e5484d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text-soft);
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.05;
+  color: var(--text);
+  margin: 16px 0 12px;
+}
+
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.card li {
+  margin: 6px 0;
+}
+
+a {
+  color: var(--action);
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 24px 0 8px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--action);
+  color: var(--on-action);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:active {
+  background: var(--action-pressed);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.danger {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--record);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.error {
+  color: var(--text);
+  border-left: 3px solid var(--record);
+  padding-left: 12px;
+}
+
+.done {
+  color: var(--text);
+  border-left: 3px solid var(--done);
+  padding-left: 12px;
+}
+
+/* The privacy policy page (privacy/index.html). */
+.policy h1 {
+  font-size: 48px;
+}
+
+.policy h2 {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  margin: 36px 0 8px;
+}
+
+.policy h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 24px 0 6px;
+}
+
+.policy strong {
+  color: var(--text);
+}
+
+.policy ul {
+  padding-left: 22px;
+}
+
+.policy li {
+  margin: 6px 0;
+}
+
+.policy code {
+  font-size: 15px;
+}
+
+.banner {
+  background: var(--card);
+  border-left: 3px solid var(--action);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+}
+
+footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
