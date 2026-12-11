@@ -16,6 +16,7 @@ Opening a link does nothing by itself; only the button does. That way, email sec
 ## What's here
 
 - `index.html`, `style.css`, `app.js`: the page. No frameworks, no analytics, no outside requests except to Next Play's server function. A Content-Security-Policy enforces that.
+- `privacy/index.html`: the privacy policy, at `…/agree/privacy/`. **Don't edit it here.** It's built from `docs/legal/privacy-policy.md` in the `next-play` repo by `node scripts/privacy/build-privacy-page.mjs <this repo>/privacy/index.html`. Then open a pull request here with the new file. Only a PO box and business phone ever go on it, never a home address or personal phone, because this repo's history is public.
 - `fonts/`: Bebas Neue and Inter, under the SIL Open Font License (`fonts/OFL-*.txt`). They're hosted here, not loaded from a font service, so a parent's visit isn't reported to anyone else.
 - `logo-mark.png`, `favicon.png`: Next Play's logo.
 - `app.test.mjs`: tests, run with `node --test` (Node 22 or newer).

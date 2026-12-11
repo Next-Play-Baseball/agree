@@ -139,6 +139,48 @@ button.danger {
   padding-left: 12px;
 }
 
+/* The privacy policy page (privacy/index.html). */
+.policy h1 {
+  font-size: 48px;
+}
+
+.policy h2 {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  margin: 36px 0 8px;
+}
+
+.policy h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 24px 0 6px;
+}
+
+.policy strong {
+  color: var(--text);
+}
+
+.policy ul {
+  padding-left: 22px;
+}
+
+.policy li {
+  margin: 6px 0;
+}
+
+.policy code {
+  font-size: 15px;
+}
+
+.banner {
+  background: var(--card);
+  border-left: 3px solid var(--action);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+}
+
 footer {
   margin-top: 32px;
   padding-top: 16px;
