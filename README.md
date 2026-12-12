@@ -19,6 +19,7 @@ Opening a link does nothing by itself; only the button does. That way, email sec
 - `privacy/index.html`: the privacy policy, at `…/agree/privacy/`. **Don't edit it here.** It's built from `docs/legal/privacy-policy.md` in the `next-play` repo by `node scripts/privacy/build-privacy-page.mjs <this repo>/privacy/index.html`. Then open a pull request here with the new file. Only a PO box and business phone ever go on it, never a home address or personal phone, because this repo's history is public.
 - `fonts/`: Bebas Neue and Inter, under the SIL Open Font License (`fonts/OFL-*.txt`). They're hosted here, not loaded from a font service, so a parent's visit isn't reported to anyone else.
 - `logo-mark.png`, `favicon.png`: Next Play's logo.
+- `email-header.png`: the top bar of the consent emails (the Next Play wordmark on black, with the gold line), made from `brand/nextplay-logo-wordmark-white.png` in the app repo. It's one image so the Gmail app can't recolor it in dark mode.
 - `app.test.mjs`: tests, run with `node --test` (Node 22 or newer).
 
 **This repo is public on purpose:** it holds no secrets and no family data. The server function's address is public, and every route checks its caller. The server code, the notice text, and the rules are in Next Play's private `next-play` repo (`supabase/functions/consent`, `supabase/functions/_shared/notice.ts`).
