@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { errorMessage, FUNCTION_URL, parseHash } from './app.js';
+import { changesOf, errorMessage, FUNCTION_URL, loadNotice, parseHash } from './app.js';
 
 const token = 'A'.repeat(40) + '_-9';
 
@@ -23,6 +23,26 @@ test('shows the server’s own error message, or a general one', async () => {
   const withMessage = new Response(JSON.stringify({ error: 'This link has expired.' }), { status: 410 });
   assert.equal(await errorMessage(withMessage), 'This link has expired.');
   assert.match(await errorMessage(new Response('oops', { status: 500 })), /Something went wrong/);
+});
+
+test('asks for the notice with the link, so a returning parent sees what changed', async () => {
+  const calls = [];
+  const fetcher = async (url, init) => {
+    calls.push([url, init?.method ?? 'GET', init?.body]);
+    return new Response(JSON.stringify({ title: 'T', changes: ['New thing'] }), { status: 200 });
+  };
+  const notice = await loadNotice(token, fetcher);
+  assert.deepEqual(changesOf(notice), ['New thing']);
+  assert.deepEqual(calls, [[`${FUNCTION_URL}/notice`, 'POST', JSON.stringify({ token })]]);
+});
+
+test('falls back to the plain notice, and a first-time parent sees no changes', async () => {
+  const fetcher = async (url, init) =>
+    init?.method === 'POST' ? new Response('nope', { status: 404 }) : new Response(JSON.stringify({ title: 'T' }), { status: 200 });
+  const notice = await loadNotice(token, fetcher);
+  assert.equal(notice.title, 'T');
+  assert.equal(changesOf(notice), null);
+  assert.equal(changesOf({ changes: [] }), null);
 });
 
 test('talks only to Next Play’s consent function', () => {

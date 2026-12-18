@@ -43,6 +43,31 @@ function show(...nodes) {
   window.scrollTo(0, 0);
 }
 
+/**
+ * The notice for this link. Asks with the token first, so a parent agreeing again after the notice
+ * changed sees what's new (`changes`); falls back to the plain notice if that doesn't work.
+ */
+export async function loadNotice(token, fetcher = fetch) {
+  try {
+    const res = await fetcher(`${FUNCTION_URL}/notice`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token }),
+    });
+    if (res.ok) return await res.json();
+  } catch {
+    // Try the plain notice below.
+  }
+  const res = await fetcher(`${FUNCTION_URL}/notice`);
+  if (!res.ok) throw new Error(String(res.status));
+  return await res.json();
+}
+
+/** What changed since the parent last agreed, or null for a first-time parent. */
+export function changesOf(notice) {
+  return Array.isArray(notice?.changes) && notice.changes.length > 0 ? notice.changes : null;
+}
+
 async function post(route, token) {
   return fetch(`${FUNCTION_URL}/${route}`, {
     method: 'POST',
@@ -51,8 +76,8 @@ async function post(route, token) {
   });
 }
 
-function noticeNodes(notice) {
-  const nodes = [el('h1', {}, notice.title), el('p', {}, notice.intro)];
+function noticeNodes(notice, withTitle = true) {
+  const nodes = withTitle ? [el('h1', {}, notice.title), el('p', {}, notice.intro)] : [el('p', {}, notice.intro)];
   for (const s of notice.sections) {
     const list = el('ul');
     for (const item of s.items) list.append(el('li', {}, item));
@@ -67,9 +92,7 @@ function noticeNodes(notice) {
 async function agreePage(token) {
   let notice;
   try {
-    const res = await fetch(`${FUNCTION_URL}/notice`);
-    if (!res.ok) throw new Error(String(res.status));
-    notice = await res.json();
+    notice = await loadNotice(token);
   } catch {
     show(el('h1', {}, 'We couldn’t load this page'), el('p', { class: 'error' }, 'Check your internet connection and reload.'));
     return;
@@ -104,7 +127,23 @@ async function agreePage(token) {
     button.disabled = false;
   });
 
-  show(...noticeNodes(notice), button, status);
+  const changes = changesOf(notice);
+  if (!changes) {
+    show(...noticeNodes(notice), button, status);
+    return;
+  }
+  // Agreeing again: what changed first, then the button, with the full notice one tap away.
+  const list = el('ul');
+  for (const c of changes) list.append(el('li', {}, c));
+  const full = el('details', { class: 'full' }, el('summary', {}, 'Show the full notice'), ...noticeNodes(notice, false));
+  show(
+    el('h1', {}, notice.changedTitle),
+    el('p', {}, notice.changedIntro),
+    el('div', { class: 'card changes' }, el('h2', {}, notice.changesHeading), list),
+    full,
+    button,
+    status,
+  );
 }
 
 function cancelPage(token) {

@@ -88,6 +88,21 @@ h2 {
   margin: 6px 0;
 }
 
+.changes {
+  border-left: 4px solid var(--action);
+}
+
+details.full {
+  margin: 14px 0;
+}
+
+details.full summary {
+  color: var(--action);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
 a {
   color: var(--action);
 }
